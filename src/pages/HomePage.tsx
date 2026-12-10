@@ -1,3 +1,4 @@
+import AppDownload from '../components/home/AppDownload';
 import HomeHero from '../components/home/HomeHero';
 import ProjectCarousel from '../components/home/ProjectCarousel';
 import { projects } from '../config/projects';
@@ -8,6 +9,7 @@ export default function HomePage() {
     <main className="page-content home-page" aria-label="소개 페이지">
       <HomeHero />
       <ProjectCarousel projects={projects} />
+      <AppDownload />
     </main>
   );
 }
