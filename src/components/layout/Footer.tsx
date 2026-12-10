@@ -22,7 +22,7 @@ const columns = [
   },
 ];
 
-const githubProfileUrl = 'https://github.com/reflua';
+const githubProfileUrl = env.githubOrgUrl;
 const githubLabel = githubProfileUrl.replace(/^https?:\/\//, '');
 
 function isExternal(href: string) {

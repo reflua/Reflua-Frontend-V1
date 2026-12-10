@@ -36,6 +36,6 @@ export const projects: Project[] = [
     tag: '분석',
     title: 'Reflua Insight',
     description: '쌓인 기록을 바탕으로 하루의 흐름을 보여주는 프로젝트입니다.',
-    href: 'https://github.com/reflua',
+    href: env.githubOrgUrl,
   },
 ];
