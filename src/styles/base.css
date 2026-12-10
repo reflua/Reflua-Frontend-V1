@@ -18,6 +18,19 @@
   --text-brand: #60496f;
   --border-default: #e5e5e5;
 
+  /* 보라 포인트: 채움 버튼, 브랜드 카드, 태그에 씁니다. */
+  --brand-primary: #60496f;
+  --brand-primary-hover: #4e3a5b;
+  --text-on-brand: #ffffff;
+  --bg-brand-card: #f7f4f9;
+  --border-brand: #e7e0ec;
+  --shadow-card: 0 1px 2px rgb(17 17 17 / 4%), 0 8px 24px rgb(96 73 111 / 6%);
+
+  /* 앱 아이콘은 테마와 관계없이 같은 색을 씁니다. */
+  --app-icon-from: #2b2a6b;
+  --app-icon-to: #4b3b8f;
+  --app-icon-mark: #ffffff;
+
   /* 라이트/다크 전환 속도는 여기 한 곳에서만 조절합니다. */
   --theme-duration: 200ms;
   --theme-ease: ease-out;
@@ -67,16 +80,24 @@ button {
 
 .site-shell[data-theme='dark'] {
   color-scheme: dark;
-  --bg-page: #17151a;
-  --bg-subtle: #201d23;
-  --bg-muted: #343039;
-  --bg-surface: #242128;
+  --bg-page: #141414;
+  /* 섹션 배경(subtle) 위의 카드(surface)가 그림자 없이도 구분되도록 한 단계씩 차이를 둡니다. */
+  --bg-subtle: #1a1a1a;
+  --bg-muted: #2f2f2f;
+  --bg-surface: #242424;
   --bg-brand-subtle: #342a3a;
   --text-primary: #f7f4f8;
   --text-secondary: #d0c9d4;
   --text-tertiary: #a59ba9;
   --text-brand: #d4b9e5;
-  --border-default: #3b3540;
+  --border-default: #333333;
+
+  --brand-primary: #c9b2da;
+  --brand-primary-hover: #d9c7e6;
+  --text-on-brand: #1b1420;
+  --bg-brand-card: #2a2131;
+  --border-brand: #3d3146;
+  --shadow-card: none;
 }
 
 .page-content {

@@ -1,0 +1,129 @@
+.home-page {
+  width: 100%;
+  word-break: keep-all;
+}
+
+.home-container {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.home-tag {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-brand);
+  background: var(--bg-brand-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 18px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.home-button:hover {
+  background: var(--bg-muted);
+}
+
+.home-button-primary {
+  border-color: var(--brand-primary);
+  color: var(--text-on-brand);
+  background: var(--brand-primary);
+}
+
+.home-button-primary:hover {
+  border-color: var(--brand-primary-hover);
+  background: var(--brand-primary-hover);
+}
+
+.home-button svg {
+  flex: 0 0 auto;
+}
+
+/* 주소가 정해지지 않은 버튼은 "준비 중"으로 표시하고 누를 수 없게 둡니다. */
+.home-button.is-disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.home-button.is-disabled:hover {
+  background: var(--bg-surface);
+}
+
+.home-button-primary.is-disabled:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+}
+
+.home-button-status {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.home-button-status::before {
+  content: '·';
+  margin-right: 6px;
+}
+
+.home-button:focus-visible,
+.home-icon-button:focus-visible,
+.project-card-link:focus-visible {
+  outline: 2px solid var(--text-brand);
+  outline-offset: 2px;
+}
+
+/* 픽셀 초승달 로고를 currentColor로 칠합니다. */
+.home-moon {
+  display: block;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/logo/reflua-mark.svg') center / contain no-repeat;
+  mask: url('../assets/logo/reflua-mark.svg') center / contain no-repeat;
+}
+
+@media (min-width: 1280px) {
+  .home-container {
+    width: 1200px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-container {
+    width: min(100% - 40px, 560px);
+  }
+
+  .home-button {
+    min-height: 42px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-container {
+    width: calc(100% - 32px);
+  }
+}
