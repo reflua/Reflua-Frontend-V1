@@ -1,4 +1,6 @@
 .project-section {
+  /* 카드 줄의 여백 계산(cqw)이 스크롤바를 뺀 섹션 폭을 기준으로 하도록 컨테이너로 둡니다. */
+  container-type: inline-size;
   overflow-x: clip;
   padding-block: 64px 72px;
   border-block: 1px solid var(--border-default);
@@ -48,20 +50,21 @@
   cursor: pointer;
 }
 
-.home-icon-button:hover:not(:disabled) {
+.home-icon-button:hover:not([aria-disabled='true']) {
   color: var(--text-brand);
   background: var(--bg-brand-subtle);
 }
 
-.home-icon-button:disabled {
+.home-icon-button[aria-disabled='true'] {
   color: var(--text-tertiary);
   cursor: default;
   opacity: 0.5;
 }
 
-/* 카드 줄은 오른쪽 화면 끝까지 이어져, 다음 카드가 잘려 보이도록 합니다. */
+/* 카드 줄은 오른쪽 화면 끝까지 이어져, 다음 카드가 잘려 보이도록 합니다.
+   100vw는 스크롤바 폭까지 포함하므로 섹션 폭(100cqw)을 기준으로 계산합니다. */
 .project-track {
-  --bleed: calc((100vw - 100%) / 2);
+  --bleed: calc((100cqw - 100%) / 2);
 
   display: flex;
   gap: 20px;

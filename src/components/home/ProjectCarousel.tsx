@@ -63,12 +63,19 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
   }, [updateScroll, projects.length]);
 
   const scrollByCard = (direction: 1 | -1) => {
+    // 끝에 닿은 버튼은 포커스를 잃지 않도록 disabled 대신 aria-disabled로 두고, 클릭만 막습니다.
+    if (direction === -1 ? scroll.atStart : scroll.atEnd) return;
+
     const track = trackRef.current;
     const card = track?.querySelector('li');
     if (!track || !card) return;
 
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
   };
 
   return (
@@ -88,7 +95,7 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 type="button"
                 aria-label="이전 프로젝트"
                 aria-controls="project-track"
-                disabled={scroll.atStart}
+                aria-disabled={scroll.atStart}
                 onClick={() => scrollByCard(-1)}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -100,7 +107,7 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 type="button"
                 aria-label="다음 프로젝트"
                 aria-controls="project-track"
-                disabled={scroll.atEnd}
+                aria-disabled={scroll.atEnd}
                 onClick={() => scrollByCard(1)}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
