@@ -81,9 +81,10 @@ button {
 .site-shell[data-theme='dark'] {
   color-scheme: dark;
   --bg-page: #141414;
-  --bg-subtle: #1e1e1e;
+  /* 섹션 배경(subtle) 위의 카드(surface)가 그림자 없이도 구분되도록 한 단계씩 차이를 둡니다. */
+  --bg-subtle: #1a1a1a;
   --bg-muted: #2f2f2f;
-  --bg-surface: #1e1e1e;
+  --bg-surface: #242424;
   --bg-brand-subtle: #342a3a;
   --text-primary: #f7f4f8;
   --text-secondary: #d0c9d4;
